@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Old WhatsApp UI</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #ece5dd;
+    }
+    .header {
+      background-color: #075e54;
+      color: white;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .tabs {
+      display: flex;
+      background-color: #128c7e;
+      color: white;
+      text-align: center;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .tab.active {
+      border-bottom: 3px solid white;
+      font-weight: bold;
+    }
+    .chat-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .chat {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      background-color: white;
+    }
+    .chat img {
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      margin-right: 10px;
+    }
+    .chat .details {
+      flex: 1;
+    }
+    .chat .details .name {
+      font-weight: bold;
+    }
+    .chat .details .msg {
+      font-size: 14px;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">WhatsApp</div>
+  <div class="tabs">
+    <div class="tab active">CHATS</div>
+    <div class="tab">STATUS</div>
+    <div class="tab">CALLS</div>
+  </div>
+  <ul class="chat-list">
+    <li class="chat">
+      <img src="https://i.pravatar.cc/45?img=1" alt="profile">
+      <div class="details">
+        <div class="name">Rahul</div>
+        <div class="msg">Hey! Kaisa hai?</div>
+      </div>
+    </li>
+    <li class="chat">
+      <img src="https://i.pravatar.cc/45?img=2" alt="profile">
+      <div class="details">
+        <div class="name">Priya</div>
+        <div class="msg">Kal milte hai...</div>
+      </div>
+    </li>
+    <li class="chat">
+      <img src="https://i.pravatar.cc/45?img=3" alt="profile">
+      <div class="details">
+        <div class="name">Amit</div>
+        <div class="msg">Good Night 😊</div>
+      </div>
+    </li>
+  </ul>
+</body>
+</html>

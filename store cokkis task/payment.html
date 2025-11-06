@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Method</title>
+  <style>
+    body {font-family: Arial; background:#f2f2f2; padding:30px;}
+    .container{max-width:450px;margin:auto;background:white;padding:20px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    h2{text-align:center;color:#007bff;}
+    label{display:block;margin-top:10px;font-weight:bold;}
+    .method{margin-top:10px;}
+    button{background:#007bff;color:white;border:none;padding:10px;border-radius:6px;width:100%;margin-top:20px;cursor:pointer;}
+    button:hover{opacity:0.9;}
+    .summary{background:#f9f9f9;padding:10px;margin-top:10px;border-radius:8px;}
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>💳 Choose Payment Method</h2>
+    <div class="summary" id="summaryBox"></div>
+
+    <form onsubmit="return confirmPayment(event)">
+      <div class="method">
+        <input type="radio" name="payment" value="UPI" required> UPI (Google Pay, PhonePe)
+      </div>
+      <div class="method">
+        <input type="radio" name="payment" value="Card"> Debit/Credit Card
+      </div>
+      <div class="method">
+        <input type="radio" name="payment" value="COD"> Cash on Delivery
+      </div>
+
+      <button type="submit">Confirm Payment ✅</button>
+    </form>
+  </div>
+
+  <script>
+    const item=JSON.parse(sessionStorage.getItem("buyItem"));
+    const address=JSON.parse(sessionStorage.getItem("userAddress"));
+    const box=document.getElementById("summaryBox");
+    if(item && address){
+      box.innerHTML=`<b>Product:</b> ${item.title}<br><b>Price:</b> $${item.price}<br><b>Deliver To:</b> ${address.name}, ${address.city}`;
+    }
+
+    function confirmPayment(e){
+      e.preventDefault();
+      const method=document.querySelector('input[name="payment"]:checked').value;
+      sessionStorage.setItem("paymentMethod",method);
+      window.location.href="success.html";
+    }
+  </script>
+</body>
+</html>

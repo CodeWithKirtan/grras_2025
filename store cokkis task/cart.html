@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart</title>
+  <style>
+    body {font-family: Arial; background: #f4f4f4; padding: 20px;}
+    h1 {text-align: center;}
+    .cart-container {display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 20px;}
+    .cart-item {background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center;}
+    .cart-item img {width: 100%; height: 180px; object-fit: contain;}
+    .remove-btn,.buy-btn {margin-top: 10px; padding: 6px 12px; border: none; border-radius: 5px; color: #fff; cursor: pointer;}
+    .remove-btn{background:red;} .buy-btn{background:#007bff;}
+    .clear-btn{display:block;margin:20px auto;background:#333;color:white;padding:10px 20px;border:none;border-radius:6px;}
+  </style>
+</head>
+<body>
+
+  <h1>🛒 Your Cart</h1>
+  <div id="cartItems" class="cart-container"></div>
+  <div id="totalPrice" style="text-align:right;font-weight:bold;margin-top:15px;"></div>
+  <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+
+  <script>
+    function loadCart(){
+      let cart=JSON.parse(sessionStorage.getItem("cart"))||[];
+      const box=document.getElementById("cartItems");
+      const totalBox=document.getElementById("totalPrice");
+      box.innerHTML=""; totalBox.innerHTML="";
+      if(cart.length===0){box.innerHTML=`<p style='text-align:center'>Your cart is empty 🛍️</p>`;return;}
+      let total=0;
+      cart.forEach((item,i)=>{
+        const div=document.createElement("div");
+        div.classList.add("cart-item");
+        div.innerHTML=`
+          <img src="${item.image}">
+          <h3>${item.title}</h3>
+          <p>${item.description.substring(0,80)}...</p>
+          <b>$${item.price}</b><br>
+          <button class='remove-btn' onclick='removeItem(${i})'>Remove</button>
+          <button class='buy-btn' onclick="buyNow('${item.title}',${item.price})">Buy Now</button>`;
+        box.appendChild(div);
+        total+=item.price;
+      });
+      totalBox.textContent=`Total: $${total.toFixed(2)}`;
+    }
+    function removeItem(i){let c=JSON.parse(sessionStorage.getItem("cart"))||[];c.splice(i,1);sessionStorage.setItem("cart",JSON.stringify(c));loadCart();}
+    function clearCart(){sessionStorage.removeItem("cart");loadCart();}
+    function buyNow(title,price){
+      sessionStorage.setItem("buyItem",JSON.stringify({title,price}));
+      window.location.href="address.html";
+    }
+    loadCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+1. Declare variables a = 20, b = 5.
+Perform and print results of:
+Addition
+Subtraction
+Multiplication
+Division
+Modulus
+
+2. Create a variable name = "Alice" and age = 25.
+Print: Hello, my name is Alice and I am 25 years old.
+
+
+3. Check if a number is even or odd
+Input: let num = 17;
+Output: "17 is an odd number"
+
+4. Check if a person can vote
+If age >= 18, print "Eligible to vote", otherwise "Not eligible"
+
+5.Grade Checker
+Input: marks
+If marks > 90 → A
+75 to 90 → B
+50 to 74 → C
+Below 50 → F
+
+6. Print numbers from 1 to 10 using a loop
+
+7.Print multiplication table of 5
+
+8. Sum of all even numbers from 1 to 50
+
+9. Print the factorial of a number using loop
+Example: If number is 5, output should be 120 
+
+10. FizzBuzz Program (1 to 20):
+Print "Fizz" for numbers divisible by 3
+Print "Buzz" for numbers divisible by 5
+Print "FizzBuzz" for both
+Else print the number itself
+
+11. Simple Calculator
+Input: num1, num2, and operator (+, -, *, /)
+Output: Perform the operation and display result
+Example: 5 * 4 = 20
+
+12. Check Leap Year
+Input: Any year
+Output: "Leap Year" or "Not a Leap Year"
+Rule: A year is a leap year if divisible by 4 but not 100, unless divisible by 400
+
+13. Temperature Converter
+Input: Celsius
+Convert to Fahrenheit
+Formula: F = (C × 9/5) + 32
+
+14. Reverse a String using loop
+Input: "JavaScript"
+Output: "tpircSavaJ"
+
+15. Count Vowels in a Word
+Input: Any word
+Output: Number of vowels (a, e, i, o, u)
+
+16. Find Prime Numbers between 1 and 100
+
+17. Find Largest Number in Array
+Input: [23, 56, 12, 89, 3]
+Output: 89
+
+18. Sum of Digits of a Number
+Input: 1234
+Output: 1 + 2 + 3 + 4 = 10
+
+19. Simple Interest Calculator
+Input: Principal, Rate, Time
+Formula: (P × R × T) / 100
+
+20. Armstrong Number Checker
+Input: 153
+Output: Yes (Because 1³ + 5³ + 3³ = 153)

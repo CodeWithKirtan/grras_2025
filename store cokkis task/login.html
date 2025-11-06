@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fetch API Login</title>
+</head>
+<body>
+  <form onsubmit="return valide(event)" method="post">
+    <label>Username</label>
+    <input type="text" id="username" placeholder="username" required>
+    <label>Password</label>
+    <input type="password" id="password" placeholder="password" required>
+    <input type="submit" value="Submit">
+  </form>
+
+  <script>
+    async function valide(event) {
+      event.preventDefault(); // form reload hone se rokta hai
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      const apiUrl = 'https://fakestoreapi.com/users'; // example API
+
+      try {
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+
+        // username check (example)
+        const user = data.find(u => u.username.toLowerCase() === username.toLowerCase());
+
+        if (user && password === "1234") {
+          // ✅ sessionStorage me username aur password store karo
+          sessionStorage.setItem("username", username);
+          sessionStorage.setItem("password", password);
+
+          alert("Login successful! ✅");
+
+          // 2 second baad redirect
+          setTimeout(() => {
+            window.location.href = "index.html"; 
+          },);
+        } 
+        else {
+          alert("Invalid username or password!");
+        }
+      } 
+      catch (error) {
+        alert("Error connecting to API!");
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Successful</title>
+  <style>
+    body {font-family: Arial; background:#eaf6ea; text-align:center; padding:40px;}
+    .card{background:white;display:inline-block;padding:30px;border-radius:12px;box-shadow:0 3px 8px rgba(0,0,0,0.1);}
+    h2{color:green;}
+    p{margin:8px 0;}
+    button{background:#007bff;color:white;border:none;padding:10px 20px;border-radius:6px;margin-top:20px;cursor:pointer;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🎉 Order Placed Successfully!</h2>
+    <div id="details"></div>
+    <button onclick="goHome()">Back to Home 🏠</button>
+  </div>
+
+  <script>
+    const item=JSON.parse(sessionStorage.getItem("buyItem"));
+    const address=JSON.parse(sessionStorage.getItem("userAddress"));
+    const method=sessionStorage.getItem("paymentMethod");
+    const box=document.getElementById("details");
+
+    if(item && address && method){
+      box.innerHTML=`
+        <p><b>Product:</b> ${item.title}</p>
+        <p><b>Amount:</b> $${item.price}</p>
+        <p><b>Payment Method:</b> ${method}</p>
+        <p><b>Delivering To:</b> ${address.name}, ${address.city}</p>`;
+    }
+
+    function goHome(){
+      sessionStorage.clear();
+      window.location.href="index.html";
+    }
+  </script>
+</body>
+</html>
